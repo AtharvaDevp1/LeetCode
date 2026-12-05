@@ -12,42 +12,64 @@ class Solution {
 public:
     void reorderList(ListNode* head) {
         
-        ListNode* slow  = head;
-        ListNode * fast = head;
+     if (head == nullptr) return;
 
-        while(fast->next !=nullptr && fast->next->next !=nullptr){
+        ListNode* head1 = new ListNode();
+        ListNode* head2 = new ListNode();
+        ListNode* temp = head;
+        ListNode* temp1 = head1;
+        ListNode* temp2 = head2;
 
-            slow=slow->next;
-            fast = fast->next->next;
+        int n = 0;
+        while (temp != nullptr) {
+            n += 1;
+            temp = temp->next;
+        }
+        temp = head;
+
+        int k = 0;
+        while (temp != nullptr) {
+            if (k < (n + 1) / 2) { // Fix 1: '<' instead of '<='
+                ListNode* node = new ListNode(temp->val);
+                temp1->next = node;
+                temp1 = node;
+            } else {
+                ListNode* node = new ListNode(temp->val);
+                temp2->next = node;
+                temp2 = node;
+            }
+            temp = temp->next;
+            k++;
         }
 
-        ListNode * curr = slow->next;
-        slow->next = nullptr;
-        ListNode * prev= nullptr;
-
-        while(curr!=nullptr){
-
-            ListNode*  sur = curr->next;
+        ListNode* curr = head2->next;
+        ListNode* prev = nullptr;
+        ListNode* sup;
+        while (curr != nullptr) {
+            sup = curr->next;
             curr->next = prev;
             prev = curr;
-            curr =sur;
-        } 
-
-        // prev is head 2 and head is head 1
-        ListNode* first = head;
-        ListNode* second = prev;
-        while (second != nullptr) {
-            ListNode* tmp1 = first->next;
-            ListNode* tmp2 = second->next;
-
-           first->next = second;
-            second->next =tmp1;
-
-            second= tmp2;
-            first = tmp1;
-
-
+            curr = sup;
         }
 
+        head2 = prev;
+        temp2 = head2;
+        head1 = head1->next;
+        temp1 = head1;
+
+        // Fix 2 & 3: write back into the original list instead of creating unlinked nodes
+        temp = head;
+        k = 0;
+        while (k < n) {
+            if (k % 2 == 0) {
+                temp->val = temp1->val;
+                temp1 = temp1->next;
+            } else {
+                temp->val = temp2->val;
+                temp2 = temp2->next;
+            }
+            temp = temp->next;
+            k++;
+        }
     }
 };
