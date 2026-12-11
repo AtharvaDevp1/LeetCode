@@ -1,6 +1,6 @@
 class MyHashSet {int const Size = 1009; 
 public:
-   vector<int> buckets;
+   vector<bool> buckets;
         
     MyHashSet() : buckets(1000001,false) {}
     
