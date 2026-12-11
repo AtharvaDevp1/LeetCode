@@ -1,35 +1,23 @@
 class MyHashSet {int const Size = 1009; 
 public:
-  vector<list<int>> buckets;
-        int Hash(int key){
-            return key % Size;
-        }
-    MyHashSet() : buckets(Size)  {}
+   vector<int> buckets;
+        
+    MyHashSet() : buckets(1000001,false) {}
     
     void add(int key) {
-        if(!contains(key)){
-        int i =Hash(key);
-        buckets[i].push_back(key);
-       }
+       buckets[key]= true;
     }
     
     void remove(int key) {
-          int i =Hash(key);
-       if(contains(key)){
-        buckets[i].remove(key);
-       }
+        buckets[key]= false;
     }
     
     bool contains(int key) {
-          int i=Hash(key);
-        for(int k : buckets[i]){
-            if(k == key){
-                return true;
-            }
-        }
-        return false;
+       if(buckets[key]==true) return true;
+       else return false;
        
     }
+
 };
 
 /**
