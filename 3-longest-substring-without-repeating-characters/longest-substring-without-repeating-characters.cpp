@@ -4,16 +4,18 @@ public:
           if(s.size()<2) return s.size();
         int n = s.size();
         int maxlen = 0;
-        unordered_set<int> set(n);
+       // unordered_set<int> set(n);
         
 
-        int l = 0 , r = 1;
+        int l = 0 , r;
 
         for(int r=0;r<n;r++){
-            while(set.count(s[r])){
-                set.erase(s[l]);l++;
+           int k;
+           for(k = l;k<r;k++){
+            if(s[k]==s[r]){
+                l=k+1;
             }
-            set.insert(s[r]);
+           }
             maxlen = max(maxlen , r-l+1);
         }
   return maxlen;
