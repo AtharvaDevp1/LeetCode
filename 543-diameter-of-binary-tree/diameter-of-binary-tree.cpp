@@ -14,23 +14,19 @@ class Solution {
 public:
 int d= 0;
 
-    int height(TreeNode* root,int k){
-        if(!root) return k;
-        k++;
-        return max(   height(root->left,k), height(root->right,k)  );
+  int height(TreeNode* root){
+            if(!root) return 0;
+
+        int lh = height(root->left);
+        int rh = height(root->right);
+        d=  max(d,lh + rh );
+        return 1 + max(lh , rh);
+        
     }
 
     int diameterOfBinaryTree(TreeNode* root) {
-        if(!root) return 0;
-
-
-
-
-        int lhs = height(root->left,0);
-        int rhs = height(root->right,0);
-        d= max(d,lhs + rhs);
-        diameterOfBinaryTree(root->left);   // missing call
-        diameterOfBinaryTree(root->right);
+        d= 0 ;
+        height(root);
         return d;
     }
 };
